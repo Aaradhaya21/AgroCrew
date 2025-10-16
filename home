@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroCrew - Grow with certainty | One-stop agriculture platform</title>
+    <meta name="description" content="AgroCrew is a one-stop platform for all agriculture needs: voice-first farmer tools, explainable pricing, and verified marketplace logistics.">
+    <meta name="keywords" content="agriculture, farming, marketplace, voice technology, food supply chain, farmer income">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: inherit;
+        }
+        
+        :root {
+            --navy: #0B2545;
+            --green: #00B87F;
+            --charcoal: #3C4858;
+            --white: #FFFFFF;
+            --light-gray: #F8F9FA;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--charcoal);
+            background: var(--white);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        /* Navigation */
+        .nav {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(11, 37, 69, 0.1);
+            z-index: 100;
+            padding: 16px 0;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--navy);
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            width: 28px;
+            height: 28px;
+        }
+        
+        .logo .crew {
+            font-weight: 700;
+            color: var(--green);
+        }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+        
+        .nav-link {
+            font-size: 16px;
+            letter-spacing: 0.5px;
+            color: var(--navy);
+            text-decoration: none;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: var(--green);
+        }
+        
+        .nav-link:hover::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--green);
+        }
+        
+        .demo-btn {
+            background: transparent;
+            border: 1px solid var(--navy);
+            color: var(--navy);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .demo-btn:hover {
+            background: var(--navy);
+            color: var(--white);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 120px 0 80px;
+            text-align: center;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%2300B87F;stop-opacity:0.05"/><stop offset="100%" style="stop-color:%230B2545;stop-opacity:0.05"/></linearGradient></defs><path d="M0,300 Q300,200 600,300 T1200,300 L1200,600 L0,600 Z" fill="url(%23grad)"/></svg>') no-repeat center;
+            background-size: cover;
+            opacity: 0.3;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(48px, 6vw, 72px);
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 24px;
+            line-height: 1.1;
+        }
+        
+        .hero h2 {
+            font-size: clamp(18px, 2.5vw, 24px);
+            font-weight: 400;
+            color: var(--charcoal);
+            margin-bottom: 48px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero-ctas {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+        
+        .btn-primary {
+            background: var(--green);
+            color: var(--white);
+            padding: 16px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        
+        .btn-primary:hover {
+            background: #009966;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 184, 127, 0.3);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--navy);
+            padding: 16px 32px;
+            border: 2px solid var(--navy);
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        
+        .btn-secondary:hover {
+            background: var(--navy);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+        
+        .support-cta {
+            color: var(--charcoal);
+            text-decoration: none;
+            font-size: 16px;
+            opacity: 0.8;
+            transition: opacity 0.2s ease;
+        }
+        
+        .support-cta:hover {
+            opacity: 1;
+            color: var(--green);
+        }
+        
+        /* Value Strip */
+        .value-strip {
+            padding: 80px 0;
+            background: var(--white);
+        }
+        
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 48px;
+            text-align: center;
+        }
+        
+        .value-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .value-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 24px;
+        }
+        
+        .value-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--navy);
+        }
+        
+        .value-desc {
+            font-size: 16px;
+            color: var(--charcoal);
+        }
+        
+        /* How It Works */
+        .how-it-works {
+            padding: 80px 0;
+            background: var(--light-gray);
+        }
+        
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--navy);
+            text-align: center;
+            margin-bottom: 64px;
+        }
+        
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 32px;
+        }
+        
+        .step-card {
+            background: var(--white);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+            position: relative;
+        }
+        
+        .step-number {
+            position: absolute;
+            top: -16px;
+            left: 32px;
+            background: var(--green);
+            color: var(--white);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+        
+        .step-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 12px;
+        }
+        
+        .step-desc {
+            font-size: 16px;
+            color: var(--charcoal);
+            margin-bottom: 8px;
+        }
+        
+        .step-note {
+            font-size: 14px;
+            color: var(--green);
+            font-style: italic;
+        }
+        
+        /* Features */
+        .features {
+            padding: 80px 0;
+            background: var(--white);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 32px;
+        }
+        
+        .feature-card {
+            padding: 32px;
+            border: 1px solid rgba(11, 37, 69, 0.1);
+            border-radius: 12px;
+            transition: all 0.2s ease;
+        }
+        
+        .feature-card:hover {
+            border-color: var(--green);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 32px rgba(0, 184, 127, 0.1);
+        }
+        
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--green);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 20px;
+            margin-bottom: 16px;
+        }
+        
+        .feature-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+        
+        .feature-desc {
+            font-size: 16px;
+            color: var(--charcoal);
+        }
+        
+        /* Metrics */
+        .metrics {
+            padding: 80px 0;
+            background: var(--navy);
+            color: var(--white);
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 48px;
+            text-align: center;
+        }
+        
+        .metric-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .metric-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 64px;
+            font-weight: 700;
+            color: var(--green);
+            margin-bottom: 8px;
+        }
+        
+        .metric-label {
+            font-size: 18px;
+            font-weight: 500;
+        }
+        
+        /* Demo Section */
+        .demo {
+            padding: 80px 0;
+            background: var(--light-gray);
+            text-align: center;
+        }
+        
+        .demo-video {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            background: var(--navy);
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        
+        .demo-video:hover {
+            transform: scale(1.02);
+        }
+        
+        .play-button {
+            width: 80px;
+            height: 80px;
+            background: var(--green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 32px;
+        }
+        
+        .demo-caption {
+            margin-top: 24px;
+            font-size: 18px;
+            color: var(--charcoal);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 16px;
+            }
+            
+            .nav-link {
+                font-size: 14px;
+            }
+            
+            .hero {
+                padding: 80px 0 60px;
+            }
+            
+            .hero-ctas {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .value-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .metrics-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            
+            .section-title {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="container">
+            <div class="nav-container">
+                <a href="#" class="logo">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L13.09 8.26L22 9L13.09 9.74L12 16L10.91 9.74L2 9L10.91 8.26L12 2Z" fill="#00B87F"/>
+                        <path d="M12 16C12 16 8 18 8 22H16C16 18 12 16 12 16Z" fill="#0B2545"/>
+                    </svg>
+                    
+                    Agro<span class="crew">Crew</span>
+                </a>
+                <div class="nav-links">
+                    <a href="https://xyz.com" class="nav-link" target="_blank" rel="noopener noreferrer">AgroCrew</a>
+                    <a href="https://dailycrew.zepio.io" class="nav-link" target="_blank" rel="noopener noreferrer">DailyCrew</a>
+                    <a href="https://bulkcrew.zepio.io" class="nav-link" target="_blank" rel="noopener noreferrer">BulkCrew</a>
+                    <button class="demo-btn" onclick="scrollToDemo()">Contact Us</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>AgroCrew</h1>
+                <h2>A one-stop platform for all agriculture needs: voice-first farmer tools, explainable pricing, and verified marketplace logistics.</h2>
+                <div class="hero-ctas">
+                    <a href="https://dailycrew.zepio.io" class="btn-secondary" target="_blank" rel="noopener noreferrer">DailyCrew (For Customers)</a>
+                    <a href="https://bulkcrew.zepio.io" class="btn-secondary" target="_blank" rel="noopener noreferrer">BulkCrew (For Restaurant Owners)</a>
+                </div>
+                <a href="https://xyz.com" class="btn-primary" target="_blank" rel="noopener noreferrer">AgroCrew (For Farmers)</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Value Strip -->
+    <section class="value-strip">
+        <div class="container">
+            <div class="value-grid">
+                <div class="value-item">
+                    <div class="value-icon">📞</div>
+                    <div class="value-title">Voice-first onboarding</div>
+                    <div class="value-desc">List & accept orders with a call.</div>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">⚖️</div>
+                    <div class="value-title">Exact-weight trust</div>
+                    <div class="value-desc">Hub verification & timestamped receipts.</div>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">🚛</div>
+                    <div class="value-title">Zero-waste logistics</div>
+                    <div class="value-desc">40–60 orders per mini-truck route.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-title">Night</div>
+                    <div class="step-desc">Customers order by midnight — we aggregate demand.</div>
+                    <div class="step-note">Order cutoff: 11:50 PM</div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-title">Early Morning</div>
+                    <div class="step-desc">Farmers receive IVR/Push — accept by voice.</div>
+                    <div class="step-note">Hub deposit by 5–6 AM</div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-title">Delivery & Payout</div>
+                    <div class="step-desc">Batch delivery → buyer confirms → instant payout (70% provisional, 30% on QA).</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Features & USPs</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <div class="feature-title">Explainable AI Pricing</div>
+                    <div class="feature-desc">See why a price changed: demand, quality, weather.</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📏</div>
+                    <div class="feature-title">Exact-Weight Verification</div>
+                    <div class="feature-desc">Digital weight stamps and photo proof.</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎤</div>
+                    <div class="feature-title">Voice & IVR Support</div>
+                    <div class="feature-desc">Access for non-smartphone farmers.</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📋</div>
+                    <div class="feature-title">B2B Contracts</div>
+                    <div class="feature-desc">Restaurant SLAs for predictable volume & price.</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏪</div>
+                    <div class="feature-title">Hub Franchising</div>
+                    <div class="feature-desc">Local operators run hubs — local jobs + scale.</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <div class="feature-title">Instant Escrow Payouts</div>
+                    <div class="feature-desc">Cash flow that farmers can trust.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Metrics -->
+    <section class="metrics">
+        <div class="container">
+            <div class="metrics-grid">
+                <div class="metric-item">
+                    <div class="metric-number">+10%</div>
+                    <div class="metric-label">Target farmer income uplift in 90-day pilot</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-number">95%</div>
+                    <div class="metric-label">On-time payouts target</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-number">80%</div>
+                    <div class="metric-label">Waste reduction per route (target)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section class="demo" id="demo">
+        <div class="container">
+            <h2 class="section-title">See AgroCrew in Action</h2>
+            <div class="demo-video" onclick="playDemo()">
+                <div class="play-button">▶</div>
+            </div>
+            <div class="demo-caption">Watch the 90s demo: Voice → Price → Payout.</div>
+        </div>
+    </section>
+
+    <script>
+        function scrollToDemo() {
+            document.getElementById('demo').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+        
+        function playDemo() {
+            // Placeholder for demo video functionality
+            alert('Demo video would play here. In production, this would integrate with your video hosting platform.');
+        }
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Add scroll effect to hero background
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98f4ce9fd276f556',t:'MTc2MDU4ODg4Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
